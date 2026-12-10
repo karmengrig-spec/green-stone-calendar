@@ -276,10 +276,10 @@ async function paintSyncInner(){
       <h4>${esc(r)}</h4>
       <label><span>Импорт из Booking.com (ссылка iCal из экстранета)</span><input data-room="${esc(r)}" data-k="booking" value="${esc(f[r]?.booking||'')}" placeholder="https://admin.booking.com/hotel/hoteladmin/ical.html?t=…"></label>
       <label><span>Импорт с greenstone.am (ссылка iCal номера)</span><input data-room="${esc(r)}" data-k="site" value="${esc(f[r]?.site||'')}" placeholder="https://greenstone.am/…ics"></label>
-      <div class="exp"><span>Экспорт → вставить в Booking.com:</span><code>${esc(`${base}/api/ical?room=${encodeURIComponent(r)}&for=booking&token=${tok}`)}</code>
-      <button type="button" class="copy" data-copy="${esc(`${base}/api/ical?room=${encodeURIComponent(r)}&for=booking&token=${tok}`)}">Копировать</button></div>
-      <div class="exp"><span>Экспорт → вставить на сайт:</span><code>${esc(`${base}/api/ical?room=${encodeURIComponent(r)}&for=site&token=${tok}`)}</code>
-      <button type="button" class="copy" data-copy="${esc(`${base}/api/ical?room=${encodeURIComponent(r)}&for=site&token=${tok}`)}">Копировать</button></div>
+      <div class="exp"><span>Экспорт → вставить в Booking.com:</span><code>${esc(`${base}/ical/${encodeURIComponent(r)}/booking/${tok}.ics`)}</code>
+      <button type="button" class="copy" data-copy="${esc(`${base}/ical/${encodeURIComponent(r)}/booking/${tok}.ics`)}">Копировать</button></div>
+      <div class="exp"><span>Экспорт → вставить на сайт:</span><code>${esc(`${base}/ical/${encodeURIComponent(r)}/site/${tok}.ics`)}</code>
+      <button type="button" class="copy" data-copy="${esc(`${base}/ical/${encodeURIComponent(r)}/site/${tok}.ics`)}">Копировать</button></div>
     </div>`).join('')}</div>
     <button id="saveFeeds" class="pill-btn primary-pill">Сохранить ссылки</button>` + BACKUP_HTML;
   $('syncNow').onclick = () => runSync(false);
