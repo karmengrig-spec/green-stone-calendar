@@ -140,3 +140,6 @@ td small{color:var(--muted)}
 .exp span{grid-column:1/-1}
 .exp code{background:var(--bg);border-radius:8px;padding:.35rem .5rem;overflow-wrap:anywhere;font-size:.75rem;color:var(--ink2)}
 .copy{border:1px solid var(--border);background:#fff;border-radius:8px;padding:.3rem .6rem;cursor:pointer;min-height:36px}
+
+/* v8.0.1: on phones the header scrolls with the page, so nothing hides under the status bar */
+@media (max-width:700px){.topbar{position:static}.banner{margin:.6rem .75rem 0}}
