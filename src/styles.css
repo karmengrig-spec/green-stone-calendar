@@ -143,3 +143,10 @@ td small{color:var(--muted)}
 
 /* v8.0.1: on phones the header scrolls with the page, so nothing hides under the status bar */
 @media (max-width:700px){.topbar{position:static}.banner{margin:.6rem .75rem 0}}
+
+/* v8.1 header: account on top, small tabs, big red month next to the calendar */
+.tab{padding:.35rem .8rem;font-size:.82rem;min-height:34px}
+.month-bar{border-top:1px solid var(--border);padding:.5rem .6rem}
+.month-bar .month{color:#c81e1e;font-size:clamp(1.35rem,4.5vw,1.8rem);font-weight:800;min-width:9ch;text-align:center}
+.month-bar .nav-btn{width:42px;height:42px;font-size:1.3rem;color:#c81e1e}
+.auth-bar{padding-top:.5rem!important}

@@ -10,17 +10,6 @@
 <body>
   <header class="topbar">
     <div class="safe"></div>
-    <div class="bar">
-      <button id="prev" class="nav-btn" aria-label="Предыдущий период">‹</button>
-      <div class="month" id="monthLabel">—</div>
-      <button id="next" class="nav-btn" aria-label="Следующий период">›</button>
-      <button id="todayBtn" class="pill-btn small">Сегодня</button>
-    </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="calendar">Календарь</button>
-      <button class="tab" data-tab="stats">Аналитика</button>
-      <button class="tab" data-tab="sync">Синхронизация</button>
-    </nav>
     <div class="bar auth-bar">
       <div class="auth-left">
         <input id="emailInput" type="email" placeholder="email@domain.com" autocomplete="username" />
@@ -32,6 +21,17 @@
         <button id="signoutBtn" class="pill-btn" style="display:none">Выйти</button>
         <span id="roleBadge" class="pill-badge">Только просмотр</span>
       </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="calendar">Календарь</button>
+      <button class="tab" data-tab="stats">Аналитика</button>
+      <button class="tab" data-tab="sync">Синхронизация</button>
+    </nav>
+    <div class="bar month-bar">
+      <button id="prev" class="nav-btn" aria-label="Предыдущий период">‹</button>
+      <div class="month" id="monthLabel">—</div>
+      <button id="next" class="nav-btn" aria-label="Следующий период">›</button>
+      <button id="todayBtn" class="pill-btn small">Сегодня</button>
     </div>
   </header>
 
