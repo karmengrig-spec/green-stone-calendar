@@ -183,7 +183,7 @@ function periodStats(s, e){
 function statTable(st){
   const line = (r, cls='') => { const occ=r.nights/r.days, adr=r.nights?r.roomRev/r.nights:0;
     return `<tr class="${cls}"><td>${esc(r.room)}${NOT_A_ROOM.has(r.room)?' <small>(не в общей загрузке)</small>':''}</td>
-      <td class="bar-cell"><div class="bar"><i style="width:${Math.min(100,occ*100)}%"></i></div><span>${pct(occ)}</span></td>
+      <td class="bar-cell"><div class="meter"><i style="width:${Math.min(100,occ*100)}%"></i></div><span>${pct(occ)}</span></td>
       <td class="n">${r.nights}</td><td class="n">${r.bookings}</td><td class="n">${money(adr)}</td>
       <td class="n">${money(r.roomRev)}</td><td class="n">${money(r.dinnerRev)}</td><td class="n b">${money(r.roomRev+r.dinnerRev)}</td></tr>`; };
   return `<div class="scroll"><table class="stats"><thead><tr><th>Номер</th><th>Загрузка</th><th class="n">Ночей</th><th class="n">Броней</th><th class="n">Ср. цена ночи</th><th class="n">Номера</th><th class="n">Ужины</th><th class="n">Итого</th></tr></thead>
@@ -200,7 +200,7 @@ function kpis(st, label){
 function sourcesBlock(src){
   const total=Object.values(src).reduce((a,b)=>a+b,0); if(!total) return '';
   return `<h3>Откуда брони (ночи)</h3><div class="srcs">${Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
-    `<div class="src"><span>${esc(SOURCES[k]||k)}</span><div class="bar"><i class="s-${esc(k)}" style="width:${v/total*100}%"></i></div><b>${v} · ${pct(v/total)}</b></div>`).join('')}</div>`;
+    `<div class="src"><span>${esc(SOURCES[k]||k)}</span><div class="meter"><i class="s-${esc(k)}" style="width:${v/total*100}%"></i></div><b>${v} · ${pct(v/total)}</b></div>`).join('')}</div>`;
 }
 function missingPrices(s,e){
   const n=state.all.filter(b=>!(b.end<s||b.start>e) && !num(b.roomRate)).length;
@@ -226,7 +226,7 @@ function paintStats(d){
       return `<tr class="${r==='Все номера'?'total-row':''}"><td>${esc(r)}</td>${cells.map(o=>`<td style="--o:${o.toFixed(3)}">${Math.round(o*100)}</td>`).join('')}<td class="b">${Math.round(yr.nights/yr.days*100)}</td></tr>`; }).join('')}
     </tbody></table></div><p class="hint">Загрузка в % по месяцам: чем темнее ячейка, тем больше занятых ночей.</p>`;
   const monthTable = `<div class="scroll"><table class="stats"><thead><tr><th>Месяц</th><th>Загрузка</th><th class="n">Ночей</th><th class="n">Броней</th><th class="n">Номера</th><th class="n">Ужины</th><th class="n">Итого</th></tr></thead><tbody>
-    ${months.map((m,i)=>{ const t=m.tot, o=t.nights/t.days; return `<tr><td>${MONTHS[i]}</td><td class="bar-cell"><div class="bar"><i style="width:${o*100}%"></i></div><span>${pct(o)}</span></td><td class="n">${t.nights}</td><td class="n">${t.bookings}</td><td class="n">${money(t.roomRev)}</td><td class="n">${money(t.dinnerRev)}</td><td class="n b">${money(t.roomRev+t.dinnerRev)}</td></tr>`; }).join('')}
+    ${months.map((m,i)=>{ const t=m.tot, o=t.nights/t.days; return `<tr><td>${MONTHS[i]}</td><td class="bar-cell"><div class="meter"><i style="width:${o*100}%"></i></div><span>${pct(o)}</span></td><td class="n">${t.nights}</td><td class="n">${t.bookings}</td><td class="n">${money(t.roomRev)}</td><td class="n">${money(t.dinnerRev)}</td><td class="n b">${money(t.roomRev+t.dinnerRev)}</td></tr>`; }).join('')}
     </tbody></table></div>`;
   body.innerHTML = kpis(st,'за год') + missingPrices(s,e) + `<h3>Выручка и загрузка по месяцам</h3>` + chart + monthTable
     + `<h3>Загрузка каждого номера по месяцам</h3>` + heat + `<h3>Итоги года по номерам</h3>` + statTable(st) + sourcesBlock(st.src);
