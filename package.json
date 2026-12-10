@@ -1,5 +1,10 @@
 {
   "name": "guesthouse-calendar",
-  "version": "7.5.0",
-  "private": true
+  "version": "8.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
 }

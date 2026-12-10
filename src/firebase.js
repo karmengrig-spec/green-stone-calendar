@@ -45,3 +45,8 @@ export async function userIsAdmin(uid) {
 
 export const bookingsCol = collection(db, "bookings");
 export { addDoc, doc, getDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp };
+
+// v8: ID token for calls to the server-side sync functions (/api/*)
+export async function idToken() {
+  return auth.currentUser ? await auth.currentUser.getIdToken() : null;
+}
