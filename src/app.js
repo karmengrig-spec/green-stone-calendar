@@ -90,10 +90,10 @@ document.querySelectorAll('.seg-btn').forEach(b => b.onclick = () => {
 });
 
 // ---------- exports ----------
-const CSV_HEAD = ['room','start_date','last_night','nights','guest_name','guests','source','room_rate_per_night','room_total','dinner_total','grand_total','paid','note','createdBy'];
+const CSV_HEAD = ['room','start_date','last_night','nights','guest_name','guests','source','room_rate_per_night','room_total','dinner_total','grand_total','note','createdBy'];
 function csvRow(b){
   const n=nightsOf(b), rt=num(b.roomRate)*n, dn=num(b.dinner);
-  return [b.room,b.start,b.end,n,b.name||'',b.guests||'',SOURCES[b.source]||'',num(b.roomRate),rt,dn,rt+dn,b.paid?'yes':'no',b.note||'',b.createdBy||''];
+  return [b.room,b.start,b.end,n,b.name||'',b.guests||'',SOURCES[b.source]||'',num(b.roomRate),rt,dn,rt+dn,b.note||'',b.createdBy||''];
 }
 function download(filename, text, type){
   try {
@@ -107,12 +107,12 @@ function downloadCSV(filename, rows){
   download(filename, '﻿'+[CSV_HEAD.join(',')].concat(rows.map(r => csvRow(r).map(q).join(','))).join('\n'), 'text/csv;charset=utf-8');
 }
 const sorted = list => [...list].sort((a,b)=> a.start.localeCompare(b.start) || ROOMS.indexOf(a.room)-ROOMS.indexOf(b.room));
-$('exportAllBtn').onclick = () => downloadCSV('bookings-all.csv', sorted(state.all));   // v7.5 exported only the open month here
-$('exportMonthBtn').onclick = () => {
+const exportAll = () => downloadCSV('bookings-all.csv', sorted(state.all));   // v7.5 exported only the open month here
+const exportMonth = () => {
   const d=parseISO(state.view), [s,e]=monthRange(d.getFullYear(), d.getMonth());
   downloadCSV(`bookings-${s.slice(0,7)}.csv`, sorted(state.all.filter(b => !(b.end<s || b.start>e))));
 };
-$('backupBtn').onclick = () => {
+const exportBackup = () => {
   const clean = state.all.map(({updatedAt,createdAt,...b}) => b);
   download(`guesthouse-backup-${isoLocal(new Date())}.json`, JSON.stringify({ exportedAt:new Date().toISOString(), version:'8.0', bookings:clean }, null, 2), 'application/json');
 };
@@ -145,7 +145,6 @@ function paintCalendar(d){
       el.className='day '+(b?'busy':'free');
       if (b && b.source==='booking') el.classList.add('bcom');
       if (b && b.source==='site') el.classList.add('site');
-      if (b && !b.paid && (num(b.roomRate)||num(b.dinner))) el.classList.add('unpaid');
       if (b && b.start===dISO) el.classList.add('in');
       if (dISO===today) el.classList.add('today');
       el.textContent=day.getDate();
@@ -253,14 +252,22 @@ async function runSync(silent){
   } catch(e){ if(!silent) toast('Синхронизация не удалась: '+e.message); }
   finally { syncBusy=false; if (state.tab==='sync') paintSync(); }
 }
-async function paintSync(){
+const BACKUP_HTML = `<h3>Резервные копии и выгрузка</h3><div class="buttons-row">
+  <button class="pill-btn" data-exp="month">CSV за месяц</button><button class="pill-btn" data-exp="all">CSV — все брони</button>
+  <button class="pill-btn" data-exp="json">Резервная копия (JSON)</button></div>`;
+function bindBackup(){
+  const fns={month:exportMonth, all:exportAll, json:exportBackup};
+  $('syncBody').querySelectorAll('[data-exp]').forEach(b => b.onclick = fns[b.dataset.exp]);
+}
+async function paintSync(){ await paintSyncInner(); bindBackup(); }
+async function paintSyncInner(){
   const body=$('syncBody');
   const intro = `<h3>Синхронизация с Booking.com и greenstone.am</h3>
     <p class="hint">Работает через календари iCal, как у большинства гостевых домов. <b>Импорт</b>: брони из Booking.com и с сайта сами появляются здесь (при входе админа и раз в сутки автоматически). <b>Экспорт</b>: ссылки ниже вставляются в Booking.com и на сайт, чтобы занятые здесь даты закрывались там.</p>`;
-  if (DEMO){ body.innerHTML = intro + `<p class="hint warn">В демо-просмотре синхронизация отключена: она заработает после публикации на Vercel и настройки по инструкции из архива.</p>`; return; }
-  if (!isAdmin){ body.innerHTML = intro + `<p class="hint">Настройки синхронизации доступны только админу.</p>`; return; }
-  if (!syncCfg || syncCfg.error){ body.innerHTML = intro + `<p class="hint">Загружаю настройки…</p>`;
-    try { syncCfg = await api('/api/settings'); } catch(e){ body.innerHTML = intro + `<p class="hint warn">Сервер синхронизации ещё не настроен (${esc(e.message)}). Шаг 3 в инструкции README: добавьте в Vercel переменные FIREBASE_SERVICE_ACCOUNT и ICAL_TOKEN.</p>`; return; } }
+  if (DEMO){ body.innerHTML = (intro + `<p class="hint warn">В демо-просмотре синхронизация отключена: она заработает после публикации на Vercel и настройки по инструкции из архива.</p>`) + BACKUP_HTML; return; }
+  if (!isAdmin){ body.innerHTML = (intro + `<p class="hint">Настройки синхронизации доступны только админу.</p>`) + BACKUP_HTML; return; }
+  if (!syncCfg || syncCfg.error){ body.innerHTML = (intro + `<p class="hint">Загружаю настройки…</p>`) + BACKUP_HTML;
+    try { syncCfg = await api('/api/settings'); } catch(e){ body.innerHTML = (intro + `<p class="hint warn">Сервер синхронизации ещё не настроен (${esc(e.message)}). Шаг 3 в инструкции README: добавьте в Vercel переменные FIREBASE_SERVICE_ACCOUNT и ICAL_TOKEN.</p>`) + BACKUP_HTML; return; } }
   const f=syncCfg.feeds||{}, base=location.origin, tok=encodeURIComponent(syncCfg.exportToken||'');
   const last=syncCfg.lastSync;
   body.innerHTML = intro + `<div class="sync-actions"><button id="syncNow" class="pill-btn primary-pill">Синхронизировать сейчас</button>
@@ -274,7 +281,7 @@ async function paintSync(){
       <div class="exp"><span>Экспорт → вставить на сайт:</span><code>${esc(`${base}/api/ical?room=${encodeURIComponent(r)}&for=site&token=${tok}`)}</code>
       <button type="button" class="copy" data-copy="${esc(`${base}/api/ical?room=${encodeURIComponent(r)}&for=site&token=${tok}`)}">Копировать</button></div>
     </div>`).join('')}</div>
-    <button id="saveFeeds" class="pill-btn primary-pill">Сохранить ссылки</button>`;
+    <button id="saveFeeds" class="pill-btn primary-pill">Сохранить ссылки</button>` + BACKUP_HTML;
   $('syncNow').onclick = () => runSync(false);
   body.querySelectorAll('.copy').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Ссылка скопирована'); } catch { toast('Выделите и скопируйте ссылку вручную'); } });
   $('saveFeeds').onclick = async () => {
@@ -287,7 +294,7 @@ async function paintSync(){
 // ---------- booking sheet ----------
 const form=$('sheetForm'), sheet=$('sheet'), backdrop=$('sheetBackdrop');
 const F = { start:$('startInput'), end:$('endInput'), name:$('nameInput'), guests:$('guestsInput'), source:$('sourceInput'),
-  rate:$('rateInput'), dinner:$('dinnerInput'), dinnerNote:$('dinnerNoteInput'), paid:$('paidInput'), note:$('noteInput') };
+  rate:$('rateInput'), dinner:$('dinnerInput'), dinnerNote:$('dinnerNoteInput'), note:$('noteInput') };
 let currentEdit=null;
 document.querySelectorAll('.mtab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.mtab').forEach(x => x.classList.toggle('active', x===t));
@@ -309,7 +316,7 @@ function openSheet(mode, room, b){
   $('sheetTitle').textContent = `${room} — ${mode==='edit'?'бронь':'новая бронь'}`;
   F.start.value=b.start; F.end.value=b.end; F.name.value=b.name||''; F.guests.value=b.guests||'';
   F.source.value=b.source||'direct'; F.rate.value=b.roomRate||''; F.dinner.value=b.dinner||''; F.dinnerNote.value=b.dinnerNote||'';
-  F.paid.checked=!!b.paid; F.note.value=b.note||'';
+  F.note.value=b.note||'';
   const ext=$('extNote'); ext.hidden=!b.externalUid;
   ext.textContent = b.externalUid ? `Пришла из ${SOURCES[b.source]||'внешнего календаря'}: даты обновляются синхронизацией. Цены, имя и заметки можно дополнять здесь.` : '';
   document.querySelector('.mtab[data-m="room"]').click();
@@ -340,7 +347,7 @@ form.onsubmit = async e => {
   const clash = state.all.find(b => b.room===currentEdit.room && b.id!==currentEdit.booking.id && !(b.end<s || b.start>en));
   const payload = { room:currentEdit.room, start:s, end:en, name:F.name.value.trim(), guests:num(F.guests.value)||null,
     source:F.source.value, roomRate:num(F.rate.value), dinner:num(F.dinner.value), dinnerNote:F.dinnerNote.value.trim(),
-    paid:F.paid.checked, note:F.note.value };
+    note:F.note.value };
   try {
     if (DEMO){
       if (currentEdit.mode==='edit') Object.assign(state.all.find(b=>b.id===currentEdit.booking.id), payload);
@@ -371,7 +378,7 @@ function demoBookings(){
         const start=isoLocal(d), end=isoLocal(addDays(d,len-1)), src=rnd(), g=room==='Family'||room==='Cottage'?4:2;
         out.push({ id:'demo'+(id++), room, start, end, name:names[Math.floor(rnd()*names.length)], guests:g,
           source: src<0.45?'booking':src<0.65?'site':'direct', roomRate:rates[room], dinner: rnd()<0.5 ? 6000*g*len : 0,
-          paid: d < new Date(), note:'' });
+          note:'' });
       }
       d=addDays(d, len+Math.floor(rnd()*3));
     }

@@ -62,14 +62,14 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,s
 .legend{flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem}
 .legend span{display:inline-flex;align-items:center;gap:.35rem}
 .dot-bcom{background:var(--bcom)}.dot-site{background:var(--site)}
-.dot-unpaid{background:#fff;border:2px dashed #b91c1c}
+
 .buttons-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .8rem}
 .buttons-row .pill-btn{box-shadow:none}
 .room-title{display:flex;justify-content:space-between;align-items:baseline;margin:.15rem .4rem .2rem}
 .room-title small{color:var(--muted);font-weight:600;font-size:.78rem}
 .day.bcom{background:var(--bcom);color:var(--bcom-text)}
 .day.site{background:var(--site);color:var(--site-text)}
-.day.unpaid{border:2px dashed #b91c1c}
+
 .day.in{box-shadow:inset 3px 0 0 rgba(0,0,0,.35)}
 .day.empty{background:transparent;border:0;cursor:default}
 .sheet{max-height:92vh;overflow:auto;max-width:640px;margin:0 auto}

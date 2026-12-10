@@ -44,12 +44,6 @@
         <span><i class="dot dot-booked"></i> Занято</span>
         <span><i class="dot dot-bcom"></i> Booking.com</span>
         <span><i class="dot dot-site"></i> greenstone.am</span>
-        <span><i class="dot dot-unpaid"></i> Не оплачено</span>
-      </div>
-      <div class="buttons-row">
-        <button id="exportMonthBtn" class="pill-btn">CSV за месяц</button>
-        <button id="exportAllBtn" class="pill-btn">CSV — все брони</button>
-        <button id="backupBtn" class="pill-btn">Резервная копия (JSON)</button>
       </div>
       <div id="roomsGrid" class="rooms-grid"></div>
     </section>
@@ -80,15 +74,9 @@
         <label class="grow"><span>Гость</span><input id="nameInput" type="text" placeholder="Имя гостя"></label>
         <label class="narrow"><span>Гостей</span><input id="guestsInput" type="number" min="0" step="1" inputmode="numeric"></label>
       </div>
-      <label class="row"><span>Источник</span>
-        <select id="sourceInput">
-          <option value="direct">Напрямую</option>
-          <option value="booking">Booking.com</option>
-          <option value="site">greenstone.am</option>
-          <option value="other">Другое</option>
-        </select>
-      </label>
 
+
+      <label class="row"><span>Заметка</span><textarea id="noteInput" rows="1" placeholder="напр. оплата наличными"></textarea></label>
       <div class="money">
         <div class="money-tabs" role="tablist">
           <button type="button" class="mtab active" data-m="room">Стоимость номера</button>
@@ -108,10 +96,15 @@
           <label class="row"><span>Что заказано (необязательно)</span><input id="dinnerNoteInput" type="text" placeholder="напр. 2 ужина × 2 гостя"></label>
         </div>
         <div class="total" id="totalOut"></div>
-        <label class="check"><input id="paidInput" type="checkbox"> Оплачено</label>
       </div>
-
-      <label class="row"><span>Заметка</span><textarea id="noteInput" rows="1" placeholder="напр. оплата наличными"></textarea></label>
+      <label class="row"><span>Источник</span>
+        <select id="sourceInput">
+          <option value="direct">Напрямую</option>
+          <option value="booking">Booking.com</option>
+          <option value="site">greenstone.am</option>
+          <option value="other">Другое</option>
+        </select>
+      </label>
       <p class="ext-note" id="extNote" hidden></p>
       <div class="sheet-actions">
         <button id="deleteBtn" type="button" class="danger">Отменить бронь</button>
