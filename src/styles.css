@@ -173,3 +173,18 @@ td small{color:var(--muted)}
 .sheet-form .row.two label.narrow{flex:0 0 4.4rem;min-width:0}
 .sheet-form .row.two label.grow input,.sheet-form .row.two label.narrow input{width:100%;min-width:0;box-sizing:border-box}
 .sheet-form .row.two label.narrow input{padding-inline:.3rem;text-align:center}
+
+/* v8.3: nothing may be wider than the phone screen (it made iOS open the page zoomed in) */
+html,body{max-width:100%;overflow-x:clip}
+.topbar .bar>*,.tabs>*{min-width:0}
+.auth-right{justify-content:center}
+.pill-badge{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rooms-grid,.room-card,.container{min-width:0;max-width:100%}
+@media (max-width:600px){
+  .month-bar{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:.4rem;padding:.45rem .5rem}
+  .month-bar .month{min-width:0;font-size:1.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .month-bar #todayBtn{grid-column:1/-1;justify-self:center}
+  .tabs{gap:.25rem}
+  .tab{padding:.3rem .65rem;font-size:.8rem}
+  .auth-bar{justify-content:center}
+}

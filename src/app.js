@@ -21,7 +21,11 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const num = v => { const n=Number(v); return Number.isFinite(n) && n>0 ? n : 0; };
 
 // ---------- state ----------
-let state = { view: isoLocal(new Date()), all: [], tab: 'calendar', period: 'month' };
+// The month last looked at is remembered on this device, so the calendar reopens there.
+const VIEW_KEY = 'gs-calendar-view';
+function savedView(){ try { const v = localStorage.getItem(VIEW_KEY); return /^\d{4}-\d{2}-\d{2}$/.test(v||'') ? v : null; } catch { return null; } }
+function rememberView(v){ try { localStorage.setItem(VIEW_KEY, v); } catch {} }
+let state = { view: savedView() || isoLocal(new Date()), all: [], tab: 'calendar', period: 'month' };
 let isAdmin = false, unsub = null, fb = null;
 
 const $ = id => document.getElementById(id);
@@ -72,11 +76,11 @@ function stopListener(){ if (unsub){ try{unsub();}catch{} unsub=null; } }
 function shiftView(dir){
   const d=parseISO(state.view);
   if (state.tab==='stats' && state.period==='year') d.setFullYear(d.getFullYear()+dir); else { d.setDate(1); d.setMonth(d.getMonth()+dir); }
-  state.view=isoLocal(d); paint();
+  state.view=isoLocal(d); rememberView(state.view); paint();
 }
 $('prev').onclick = () => shiftView(-1);
 $('next').onclick = () => shiftView(1);
-$('todayBtn').onclick = () => { state.view=isoLocal(new Date()); paint(); };
+$('todayBtn').onclick = () => { state.view=isoLocal(new Date()); rememberView(state.view); paint(); };
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   state.tab=b.dataset.tab;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x===b));
