@@ -3,7 +3,35 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/ical/:room/:target/:token.ics", "destination": "/api/ical?room=:room&for=:target&token=:token" }
+    {
+      "source": "/ical/:room/:target/:token.ics",
+      "destination": "/api/ical?room=:room&for=:target&token=:token"
+    }
   ],
-  "crons": [{ "path": "/api/sync", "schedule": "0 4 * * *" }]
+  "crons": [
+    {
+      "path": "/api/sync",
+      "schedule": "0 4 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(css|js|html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
 }
