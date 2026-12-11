@@ -150,3 +150,21 @@ td small{color:var(--muted)}
 .month-bar .month{color:#c81e1e;font-size:clamp(1.35rem,4.5vw,1.8rem);font-weight:800;min-width:9ch;text-align:center}
 .month-bar .nav-btn{width:42px;height:42px;font-size:1.3rem;color:#c81e1e}
 .auth-bar{padding-top:.5rem!important}
+
+/* v8.2 booking sheet: wide guest name, narrow guest count, compact price/source block, roomier notes */
+.sheet-form .row.two .narrow{flex:0 0 4.2rem}
+.sheet-form .row.two .narrow input{padding-inline:.5rem;text-align:center}
+.sheet-form textarea{min-height:4.5rem}
+.money{padding:.4rem .5rem;margin-bottom:.5rem;border-radius:12px}
+.money-tabs{margin-bottom:.35rem;gap:.25rem}
+.mtab{min-height:32px;padding:.25rem .4rem;font-size:.82rem;border-radius:8px}
+.mline{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.mline label{white-space:nowrap}
+.sheet-form .mline input,.sheet-form .mline select{padding:.35rem .5rem;font-size:16px;border-radius:8px;min-height:34px}
+.mline input[type=number]{width:7.5rem}
+.mline .dnote{flex:1;min-width:8rem}
+.mline .calc{margin:0;font-size:.85rem;color:var(--ink2);white-space:nowrap}
+.total{padding-top:.3rem;margin-top:.35rem;font-size:.82rem;gap:.1rem .8rem}
+.total b{font-size:.92rem}
+.mline.src{margin-bottom:.6rem}
+.mline.src select{flex:1}

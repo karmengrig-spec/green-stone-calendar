@@ -304,7 +304,7 @@ function recalc(){
   const [s,e] = F.start.value<=F.end.value ? [F.start.value,F.end.value] : [F.end.value,F.start.value];
   const n = s&&e ? dayDiff(s,e)+1 : 1, rt=num(F.rate.value)*n, dn=num(F.dinner.value);
   $('nightsOut').textContent = n;
-  $('roomCalc').textContent = `${n} × ${money(num(F.rate.value))} = ${money(rt)}`;
+  $('roomCalc').textContent = `× ${n} ноч. = ${money(rt)}`;
   $('totalOut').innerHTML = `<span>Номер ${money(rt)}</span><span>Ужин ${money(dn)}</span><b>Итого ${money(rt+dn)}</b>`;
 }
 [F.start,F.end,F.rate,F.dinner].forEach(i => i.oninput = recalc);

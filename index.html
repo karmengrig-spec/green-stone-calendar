@@ -76,35 +76,28 @@
       </div>
 
 
-      <label class="row"><span>Заметка</span><textarea id="noteInput" rows="1" placeholder="напр. оплата наличными"></textarea></label>
+      <label class="row"><span>Заметка</span><textarea id="noteInput" rows="3" placeholder="напр. оплата наличными"></textarea></label>
       <div class="money">
         <div class="money-tabs" role="tablist">
           <button type="button" class="mtab active" data-m="room">Стоимость номера</button>
           <button type="button" class="mtab" data-m="dinner">Ужин</button>
         </div>
         <div class="mpane" data-m="room">
-          <div class="row two">
-            <label><span>Цена за ночь, ֏</span><input id="rateInput" type="number" min="0" step="500" inputmode="numeric" placeholder="0"></label>
-            <label><span>Ночей</span><output id="nightsOut">1</output></label>
-          </div>
-          <div class="calc" id="roomCalc"></div>
+          <div class="mline"><label for="rateInput">Цена/ночь, ֏</label><input id="rateInput" type="number" min="0" step="500" inputmode="numeric" placeholder="0"><span class="calc" id="roomCalc"></span><output id="nightsOut" hidden>1</output></div>
         </div>
         <div class="mpane" data-m="dinner" hidden>
-          <div class="row two">
-            <label><span>Ужин, сумма за всё проживание, ֏</span><input id="dinnerInput" type="number" min="0" step="500" inputmode="numeric" placeholder="0"></label>
-          </div>
-          <label class="row"><span>Что заказано (необязательно)</span><input id="dinnerNoteInput" type="text" placeholder="напр. 2 ужина × 2 гостя"></label>
+          <div class="mline"><label for="dinnerInput">Ужин, ֏</label><input id="dinnerInput" type="number" min="0" step="500" inputmode="numeric" placeholder="0"><input id="dinnerNoteInput" class="dnote" type="text" placeholder="что заказано" aria-label="Что заказано"></div>
         </div>
         <div class="total" id="totalOut"></div>
       </div>
-      <label class="row"><span>Источник</span>
+      <div class="mline src"><label for="sourceInput">Источник</label>
         <select id="sourceInput">
           <option value="direct">Напрямую</option>
           <option value="booking">Booking.com</option>
           <option value="site">greenstone.am</option>
           <option value="other">Другое</option>
         </select>
-      </label>
+      </div>
       <p class="ext-note" id="extNote" hidden></p>
       <div class="sheet-actions">
         <button id="deleteBtn" type="button" class="danger">Отменить бронь</button>
