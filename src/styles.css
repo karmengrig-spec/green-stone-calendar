@@ -188,3 +188,6 @@ html,body{max-width:100%;overflow-x:clip}
   .tab{padding:.3rem .65rem;font-size:.8rem}
   .auth-bar{justify-content:center}
 }
+/* v8.3.1: iPhone zooms the whole page in when you tap a field with text smaller than 16px (the sign-in fields were 13px)
+   and stays zoomed. All fields are 16px now, so it never zooms. */
+input,select,textarea,.auth-left input{font-size:16px}
