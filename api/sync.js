@@ -57,7 +57,7 @@ export default async function handler(req, res) {
         } catch (e) { errors.push(`${room}/${feed}: ${e.message}`); }   // a failed feed is skipped: nothing is deleted for it
       }
     }
-    // Closure filter switched off at the owner's request: every Booking.com event (bookings and closed dates) is imported.
+    fetched.booking = stripClosures(fetched.booking);
     for (const feed of ['booking', 'site']) {
       for (const [room, events] of Object.entries(fetched[feed])) {
 
